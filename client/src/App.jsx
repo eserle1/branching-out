@@ -12,8 +12,9 @@ function App() {
     bio: '',
   })
 
-  // A basic confirmation for this stage; later this will be replaced by an API request.
   const [message, setMessage] = useState('')
+  const [error, setError] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   // Controlled inputs call this handler whenever the user types or changes a value.
   function handleChange(event) {
@@ -24,10 +25,39 @@ function App() {
     }))
   }
 
-  // Prevent the browser from refreshing the page and show the submitted data locally.
-  function handleSubmit(event) {
+  // Submit serialises the form and sends it to the Express POST route.
+  async function handleSubmit(event) {
     event.preventDefault()
-    setMessage(`Profile created for ${form.name}.`)
+    setIsSubmitting(true)
+    setMessage('')
+    setError('')
+
+    try {
+      const response = await fetch('/api/profiles', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      })
+
+      const savedProfile = await response.json()
+
+      if (!response.ok) {
+        throw new Error(savedProfile.error || 'Could not create profile.')
+      }
+
+      setMessage(`Profile created for ${savedProfile.name}.`)
+      setForm({
+        name: '',
+        email: '',
+        location: '',
+        language: '',
+        bio: '',
+      })
+    } catch (submissionError) {
+      setError(submissionError.message || 'Could not connect to the API server.')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -37,6 +67,8 @@ function App() {
         onChange={handleChange}
         onSubmit={handleSubmit}
         message={message}
+        error={error}
+        isSubmitting={isSubmitting}
       />
     </main>
   )

@@ -1,5 +1,5 @@
 // This component displays the profile form and delegates value changes and submission to App.
-function CreateProfile({ form, onChange, onSubmit, message }) {
+function CreateProfile({ form, onChange, onSubmit, message, error, isSubmitting }) {
   return (
     <section aria-labelledby="profile-form-title">
       <header className="brand-header">
@@ -71,8 +71,11 @@ function CreateProfile({ form, onChange, onSubmit, message }) {
           />
         </label>
 
-        <button type="submit">Create profile</button>
+        <button type="submit" disabled={isSubmitting}>
+          {isSubmitting ? 'Creating profile...' : 'Create profile'}
+        </button>
         {message && <p role="status">{message}</p>}
+        {error && <p role="alert">{error}</p>}
       </form>
     </section>
   )
