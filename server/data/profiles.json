@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "id": "0c4c2557-30a2-4d62-a1f1-b1d5f6875268",
+    "name": "em",
+    "email": "em@gmail.com",
+    "location": "manc",
+    "language": "python",
+    "bio": "",
+    "createdAt": "2026-12-07T18:47:57.582Z"
+  }
+]
