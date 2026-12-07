@@ -41,6 +41,24 @@ function createApp({
     }
   })
 
+  // PUT replaces editable profile fields while preserving the profile ID and creation date.
+  app.put('/api/profiles/:profileId', async (request, response, next) => {
+    try {
+      const profile = await profileService.updateProfile(
+        request.params.profileId,
+        request.body,
+      )
+      response.json(profile)
+    } catch (error) {
+      if (error instanceof ProfileValidationError) {
+        response.status(error.statusCode).json({ error: error.message })
+        return
+      }
+
+      next(error)
+    }
+  })
+
   // Unexpected server errors receive a consistent JSON response.
   app.use((error, _request, response, _next) => {
     console.error(error)

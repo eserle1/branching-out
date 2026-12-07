@@ -57,7 +57,21 @@ function createProfileService(profileRepository) {
     })
   }
 
-  return { listProfiles, createProfile }
+  async function updateProfile(profileId, input) {
+    const existingProfile = await profileRepository.findById(profileId)
+
+    if (!existingProfile) {
+      throw new ProfileValidationError('Profile not found.', 404)
+    }
+
+    // Preserve immutable values such as ID and creation date while replacing form fields.
+    return profileRepository.update({
+      ...existingProfile,
+      ...validateProfileInput(input),
+    })
+  }
+
+  return { listProfiles, createProfile, updateProfile }
 }
 
 module.exports = { createProfileService, ProfileValidationError }

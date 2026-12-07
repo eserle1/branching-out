@@ -1,5 +1,16 @@
 // This component displays the profile form and delegates value changes and submission to App.
-function CreateProfile({ form, onChange, onSubmit, message, error, isSubmitting }) {
+function CreateProfile({
+  form,
+  profile,
+  onChange,
+  onSubmit,
+  onEditProfile,
+  message,
+  error,
+  isSubmitting,
+}) {
+  const isEditing = Boolean(profile?.id)
+
   return (
     <section aria-labelledby="profile-form-title">
       <header className="brand-header">
@@ -7,7 +18,15 @@ function CreateProfile({ form, onChange, onSubmit, message, error, isSubmitting 
         <p className="tagline">Find your perfect merge.</p>
       </header>
 
-      <h1 id="profile-form-title">Create your developer profile</h1>
+      <h1 id="profile-form-title">
+        {isEditing ? 'Edit your developer profile' : 'Create your developer profile'}
+      </h1>
+
+      {profile?.id && (
+        <button type="button" onClick={onEditProfile}>
+          Edit profile
+        </button>
+      )}
 
       <form className="profile-form" onSubmit={onSubmit}>
         <label htmlFor="name">
@@ -72,7 +91,9 @@ function CreateProfile({ form, onChange, onSubmit, message, error, isSubmitting 
         </label>
 
         <button type="submit" disabled={isSubmitting}>
-          {isSubmitting ? 'Creating profile...' : 'Create profile'}
+          {isSubmitting
+            ? (isEditing ? 'Saving profile...' : 'Creating profile...')
+            : (isEditing ? 'Save changes' : 'Create profile')}
         </button>
         {message && <p role="status">{message}</p>}
         {error && <p role="alert">{error}</p>}
