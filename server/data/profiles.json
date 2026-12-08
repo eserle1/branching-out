@@ -25,5 +25,14 @@
     "language": "Java",
     "bio": "Developer focused on reliable systems and clean architecture.",
     "createdAt": "2026-12-08T12:02:00.000Z"
+  },
+  {
+    "id": "a876f3c8-608c-43b6-8dff-d3add3c227a7",
+    "name": "Emily Serle",
+    "email": "emily.serle@gmail.com",
+    "location": "Manchester",
+    "language": "Python",
+    "bio": "",
+    "createdAt": "2026-12-08T11:29:51.863Z"
   }
 ]
