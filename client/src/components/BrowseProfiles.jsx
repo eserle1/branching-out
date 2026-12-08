@@ -38,6 +38,7 @@ function BrowseProfiles({
   return (
     <section aria-labelledby="browse-title">
       <h1 id="browse-title">Browse developer profiles</h1>
+      <p>Developers who are branching out.</p>
 
       {isLoading ? (
         <p role="status">Loading profiles...</p>
