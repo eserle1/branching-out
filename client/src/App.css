@@ -448,7 +448,8 @@
   font-size: 13px;
 }
 
-.readme-status {
+.readme-status,
+.status-pill {
   border-radius: 999px;
   padding: 2px 9px;
   background: rgba(46, 160, 67, 0.15);
@@ -489,4 +490,54 @@
 
 .readme-link:hover {
   text-decoration: underline;
+}
+
+.account-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 640px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 20px;
+  text-align: left;
+}
+
+.account-card p {
+  margin: 0;
+}
+
+.account-card > h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.account-section {
+  margin-top: 12px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+
+.account-section h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.match-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.match-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.match-list li span:not(.status-pill) {
+  font-size: 14px;
 }

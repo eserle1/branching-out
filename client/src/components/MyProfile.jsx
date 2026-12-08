@@ -34,26 +34,26 @@ function MyProfile({
       <h2 id="account-title">My Profile</h2>
 
       {profile ? (
-        <article>
+        <article className="account-card">
           <h3>{profile.name}</h3>
           <p>{profile.location}</p>
           <p>Favourite language: {profile.language}</p>
           {profile.bio && <p>{profile.bio}</p>}
 
-          <section aria-labelledby="stars-title">
+          <section className="account-section" aria-labelledby="stars-title">
             <h3 id="stars-title">Stars sent</h3>
 
             {isLoadingMatches ? (
               <p>Loading Stars...</p>
             ) : matchesError ? (
-              <p role="alert">{matchesError}</p>
+              <p className="form-error" role="alert">{matchesError}</p>
             ) : starredProfiles.length ? (
-              <ul>
+              <ul className="match-list">
                 {starredProfiles.map((starredProfile) => (
                   <li key={starredProfile.id}>
                     <strong>{starredProfile.name}</strong>
                     <span>{starredProfile.location} · {starredProfile.language}</span>
-                    <span>
+                    <span className="status-pill">
                       {matchedProfileIds.has(starredProfile.id) ? 'Matched' : 'Starred'}
                     </span>
                   </li>
@@ -64,15 +64,15 @@ function MyProfile({
             )}
           </section>
 
-          <section aria-labelledby="matches-title">
+          <section className="account-section" aria-labelledby="matches-title">
             <h3 id="matches-title">Matches</h3>
 
             {isLoadingMatches ? (
               <p>Loading matches...</p>
             ) : matchesError ? (
-              <p role="alert">{matchesError}</p>
+              <p className="form-error" role="alert">{matchesError}</p>
             ) : matchedProfiles.length ? (
-              <ul>
+              <ul className="match-list">
                 {matchedProfiles.map((matchedProfile) => (
                   <li key={matchedProfile.id}>
                     <strong>{matchedProfile.name}</strong>
@@ -84,6 +84,7 @@ function MyProfile({
                       </a>
                     ) : (
                       <button
+                        className="secondary-button"
                         type="button"
                         disabled={revealingContactFor === matchedProfile.id}
                         onClick={() => onRevealContact(matchedProfile)}
@@ -98,13 +99,13 @@ function MyProfile({
               <p>No matches yet. Star someone and see if they Star you back.</p>
             )}
 
-            {contactError && <p role="alert">{contactError}</p>}
+            {contactError && <p className="form-error" role="alert">{contactError}</p>}
           </section>
         </article>
       ) : (
         <div>
           <p>You haven't created a profile yet.</p>
-          <button type="button" onClick={onCreateProfile}>Create a profile</button>
+          <button className="secondary-button" type="button" onClick={onCreateProfile}>Create a profile</button>
         </div>
       )}
     </section>
