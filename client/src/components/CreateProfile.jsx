@@ -73,12 +73,12 @@ function CreateProfile({
           />
         </label>
 
-        <button type="submit" disabled={isSubmitting}>
+        <button className="submit-button" type="submit" disabled={isSubmitting}>
           {isSubmitting ? 'Creating profile...' : 'Create profile'}
         </button>
-        {error && <p role="alert">{error}</p>}
+        {error && <p className="form-error" role="alert">{error}</p>}
       </form>
-      {message && <p role="status">{message}</p>}
+      {message && <p className="form-message form-status" role="status">{message}</p>}
     </section>
   )
 }

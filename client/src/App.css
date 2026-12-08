@@ -187,13 +187,13 @@
   display: grid;
   gap: 1rem;
   max-width: 640px;
-  margin: 0 auto;
   text-align: left;
 }
 
 .profile-form label {
   display: grid;
   gap: 0.4rem;
+  font-size: 15px;
   font-weight: 600;
 }
 
@@ -207,15 +207,71 @@
 .profile-form input,
 .profile-form textarea {
   width: 100%;
-  padding: 0.65rem;
-  border: 1px solid #aaa;
-  border-radius: 4px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 11px 12px;
+  background: transparent;
+  color: inherit;
+  font-weight: 400;
 }
 
-.profile-form button {
+.profile-form textarea {
+  min-height: 104px;
+  resize: vertical;
+}
+
+.profile-form input:focus,
+.profile-form textarea:focus {
+  outline: 3px solid rgba(56, 139, 253, 0.3);
+  border-color: #388bfd;
+}
+
+.submit-button {
   width: fit-content;
-  padding: 0.65rem 1rem;
+  margin-top: 6px;
+  border: 0;
+  border-radius: 6px;
+  padding: 12px 18px;
+  background: #1f883d;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
   cursor: pointer;
+}
+
+.submit-button:hover {
+  background: #1a7f37;
+}
+
+.submit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.form-message,
+.form-error {
+  margin: 0;
+  border: 1px solid;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
+.form-message {
+  border-color: #2da44e;
+  background: rgba(46, 160, 67, 0.15);
+}
+
+/* The success message sits below the form, outside its grid gap. */
+.form-status {
+  max-width: 640px;
+  margin-top: 1rem;
+  text-align: left;
+}
+
+.form-error {
+  border-color: #ff8182;
+  background: rgba(255, 129, 130, 0.15);
 }
 
 .site-header {
