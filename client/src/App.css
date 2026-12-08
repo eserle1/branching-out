@@ -246,11 +246,35 @@
   color: #c9d1d9;
 }
 
-.view-navigation {
+.view-nav {
   display: flex;
-  justify-content: center;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  gap: 4px;
   margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-button {
+  margin-bottom: -1px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  padding: 11px 12px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-button:hover {
+  background: rgba(128, 128, 128, 0.15);
+}
+
+/* The green underline marks the page currently shown. */
+.nav-button.active {
+  border-bottom-color: #1f883d;
 }
 
 .profile-list {

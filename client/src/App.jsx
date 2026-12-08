@@ -286,6 +286,13 @@ function App() {
       ))
     : []
 
+  const navItems = [
+    { view: 'home', label: 'README' },
+    { view: 'create', label: 'Create Profile' },
+    { view: 'account', label: 'My Profile' },
+    { view: 'browse', label: 'Browse Profiles' },
+  ]
+
   return (
     <main>
       <header className="site-header">
@@ -295,19 +302,17 @@ function App() {
         <p className="tagline">Find your perfect merge.</p>
       </header>
 
-      <nav aria-label="Main navigation">
-        <button type="button" onClick={() => setActiveView('home')}>
-          README
-        </button>
-        <button type="button" onClick={() => setActiveView('create')}>
-          Create Profile
-        </button>
-        <button type="button" onClick={() => setActiveView('account')}>
-          My Profile
-        </button>
-        <button type="button" onClick={() => setActiveView('browse')}>
-          Browse Profiles
-        </button>
+      <nav className="view-nav" aria-label="Main navigation">
+        {navItems.map((item) => (
+          <button
+            key={item.view}
+            type="button"
+            className={activeView === item.view ? 'nav-button active' : 'nav-button'}
+            onClick={() => setActiveView(item.view)}
+          >
+            {item.label}
+          </button>
+        ))}
       </nav>
 
       {activeView === 'home' && (
