@@ -13,5 +13,30 @@
     "fromUser": "sample-james-turner",
     "toUser": "sample-riley-patel",
     "createdAt": "2026-12-08T12:05:00.000Z"
+  },
+  {
+    "fromUser": "sample-hannah-clarke",
+    "toUser": "sample-sophie-hughes",
+    "createdAt": "2026-12-08T12:20:00.000Z"
+  },
+  {
+    "fromUser": "sample-sophie-hughes",
+    "toUser": "sample-hannah-clarke",
+    "createdAt": "2026-12-08T12:21:00.000Z"
+  },
+  {
+    "fromUser": "sample-priya-nair",
+    "toUser": "sample-amara-singh",
+    "createdAt": "2026-12-08T12:22:00.000Z"
+  },
+  {
+    "fromUser": "sample-daniel-okafor",
+    "toUser": "sample-sophie-hughes",
+    "createdAt": "2026-12-08T12:23:00.000Z"
+  },
+  {
+    "fromUser": "sample-marcus-webb",
+    "toUser": "sample-olivia-brooks",
+    "createdAt": "2026-12-08T12:24:00.000Z"
   }
 ]

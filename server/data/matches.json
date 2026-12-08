@@ -4,5 +4,11 @@
     "userA": "sample-olivia-brooks",
     "userB": "sample-riley-patel",
     "createdAt": "2026-12-08T12:06:00.000Z"
+  },
+  {
+    "id": "sample-match-hannah-sophie",
+    "userA": "sample-hannah-clarke",
+    "userB": "sample-sophie-hughes",
+    "createdAt": "2026-12-08T12:21:00.000Z"
   }
 ]
