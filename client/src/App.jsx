@@ -45,6 +45,16 @@ function App() {
   const [profilesLoading, setProfilesLoading] = useState(true)
   const [profilesError, setProfilesError] = useState('')
 
+  // Matching state tracks which profiles the user has starred and which are matches.
+  const [starredProfileIds, setStarredProfileIds] = useState([])
+  const [matches, setMatches] = useState([])
+  const [isLoadingInteractions, setIsLoadingInteractions] = useState(false)
+  const [submittingStarFor, setSubmittingStarFor] = useState(null)
+  const [interactionError, setInteractionError] = useState('')
+  const [interactionNotice, setInteractionNotice] = useState('')
+  const [revealedContactEmails, setRevealedContactEmails] = useState({})
+  const [revealingContactFor, setRevealingContactFor] = useState(null)
+
   // Load public profiles once at startup; the API removes private email addresses.
   useEffect(() => {
     let cancelled = false
@@ -80,6 +90,53 @@ function App() {
       cancelled = true
     }
   }, [])
+
+  // Once a profile exists, load its outgoing Stars and incoming matches.
+  useEffect(() => {
+    if (!profile?.id) return
+
+    let cancelled = false
+
+    async function loadInteractions() {
+      setIsLoadingInteractions(true)
+
+      try {
+        const [starsResponse, matchesResponse] = await Promise.all([
+          fetch(`/api/profiles/${profile.id}/stars`),
+          fetch(`/api/profiles/${profile.id}/matches`),
+        ])
+
+        if (!starsResponse.ok || !matchesResponse.ok) {
+          throw new Error('Could not load your Stars and matches.')
+        }
+
+        const [stars, savedMatches] = await Promise.all([
+          starsResponse.json(),
+          matchesResponse.json(),
+        ])
+
+        if (!cancelled) {
+          setStarredProfileIds(stars.map((star) => star.toUser))
+          setMatches(savedMatches)
+          setInteractionError('')
+        }
+      } catch (loadError) {
+        if (!cancelled) {
+          setInteractionError(loadError.message)
+        }
+      } finally {
+        if (!cancelled) {
+          setIsLoadingInteractions(false)
+        }
+      }
+    }
+
+    loadInteractions()
+
+    return () => {
+      cancelled = true
+    }
+  }, [profile?.id])
 
   // Controlled inputs call this handler whenever the user types or changes a value.
   function handleChange(event) {
@@ -195,6 +252,82 @@ function App() {
     }
   }
 
+  // handleStarProfile sends a Star to another developer and updates match state.
+  async function handleStarProfile(targetProfile) {
+    if (!profile?.id) {
+      setError('Create your profile before sending Stars.')
+      setActiveView('create')
+      return
+    }
+
+    setSubmittingStarFor(targetProfile.id)
+    setInteractionError('')
+    setInteractionNotice('')
+
+    try {
+      const response = await fetch(`/api/profiles/${targetProfile.id}/stars`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fromUserId: profile.id }),
+      })
+      const result = await response.json()
+
+      if (!response.ok) {
+        throw new Error(result.error || 'Could not send Star.')
+      }
+
+      setStarredProfileIds((currentIds) => (
+        currentIds.includes(targetProfile.id) ? currentIds : [...currentIds, targetProfile.id]
+      ))
+
+      if (result.match) {
+        setMatches((currentMatches) => (
+          currentMatches.some((match) => match.id === result.match.id)
+            ? currentMatches
+            : [...currentMatches, result.match]
+        ))
+        setInteractionNotice(`It's a match with ${targetProfile.name}!`)
+      } else {
+        setInteractionNotice(`Star sent to ${targetProfile.name}.`)
+      }
+    } catch (starError) {
+      setInteractionError(starError.message || 'Could not send Star.')
+    } finally {
+      setSubmittingStarFor(null)
+    }
+  }
+
+  // handleRevealContact asks the server for an email only after profiles match.
+  async function handleRevealContact(targetProfile) {
+    setRevealingContactFor(targetProfile.id)
+
+    try {
+      const response = await fetch(
+        `/api/profiles/${targetProfile.id}/contact?viewerId=${encodeURIComponent(profile.id)}`,
+      )
+      const result = await response.json()
+
+      if (!response.ok) {
+        throw new Error(result.error || 'Could not reveal contact details.')
+      }
+
+      setRevealedContactEmails((currentEmails) => ({
+        ...currentEmails,
+        [targetProfile.id]: result.email,
+      }))
+    } catch (contactError) {
+      setInteractionError(contactError.message)
+    } finally {
+      setRevealingContactFor(null)
+    }
+  }
+
+  const matchedProfileIds = profile
+    ? matches.map((match) => (
+        match.userA === profile.id ? match.userB : match.userA
+      ))
+    : []
+
   return (
     <main>
       <nav className="view-navigation" aria-label="Profile navigation">
@@ -215,9 +348,20 @@ function App() {
       {activeView === 'browse' ? (
         <BrowseProfiles
           profiles={profiles}
-          isLoading={profilesLoading}
+          profile={profile}
+          currentProfileId={profile?.id}
+          starredProfileIds={starredProfileIds}
+          matchedProfileIds={matchedProfileIds}
+          submittingStarFor={submittingStarFor}
+          interactionError={interactionError}
+          interactionNotice={interactionNotice}
+          revealedContactEmails={revealedContactEmails}
+          revealingContactFor={revealingContactFor}
+          isLoading={profilesLoading || isLoadingInteractions}
           error={profilesError}
           onCreateProfile={() => setActiveView('create')}
+          onStarProfile={handleStarProfile}
+          onRevealContact={handleRevealContact}
         />
       ) : (
         <CreateProfile
