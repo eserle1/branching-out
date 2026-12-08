@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import BrowseProfiles from './components/BrowseProfiles.jsx'
 import CreateProfile from './components/CreateProfile.jsx'
+import MyProfile from './components/MyProfile.jsx'
 
 // Read the browser's saved profile once during React state initialization.
 function readSavedProfile() {
@@ -54,6 +55,7 @@ function App() {
   const [interactionNotice, setInteractionNotice] = useState('')
   const [revealedContactEmails, setRevealedContactEmails] = useState({})
   const [revealingContactFor, setRevealingContactFor] = useState(null)
+  const [contactError, setContactError] = useState('')
 
   // Load public profiles once at startup; the API removes private email addresses.
   useEffect(() => {
@@ -316,7 +318,7 @@ function App() {
         [targetProfile.id]: result.email,
       }))
     } catch (contactError) {
-      setInteractionError(contactError.message)
+      setContactError(contactError.message)
     } finally {
       setRevealingContactFor(null)
     }
@@ -342,6 +344,9 @@ function App() {
         </button>
         <button type="button" onClick={() => setActiveView('browse')}>
           Browse Profiles
+        </button>
+        <button type="button" onClick={() => setActiveView('account')}>
+          My Profile
         </button>
       </nav>
 
@@ -385,6 +390,22 @@ function App() {
           onCreateProfile={() => setActiveView('create')}
           onStarProfile={handleStarProfile}
           onRevealContact={handleRevealContact}
+        />
+      )}
+      {activeView === 'account' && (
+        <MyProfile
+          profile={profile}
+          profiles={profiles}
+          starredProfileIds={starredProfileIds}
+          matches={matches}
+          isLoadingMatches={isLoadingInteractions}
+          matchesError={interactionError}
+          revealedContactEmails={revealedContactEmails}
+          revealingContactFor={revealingContactFor}
+          contactError={contactError}
+          onRevealContact={handleRevealContact}
+          onEditProfile={profile ? handleEditProfile : () => setActiveView('create')}
+          onCreateProfile={() => setActiveView('create')}
         />
       )}
     </main>
