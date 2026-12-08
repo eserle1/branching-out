@@ -333,25 +333,106 @@
   border-bottom-color: #1f883d;
 }
 
+.profile-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 16px;
+  margin: 1.5rem 0;
+  text-align: left;
+}
+
+.profile-filters label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.profile-filters select {
+  min-width: 180px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 9px 12px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+}
+
 .profile-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 14px;
   text-align: left;
 }
 
 .profile-card {
-  border: 1px solid #aaa;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid var(--border);
   border-radius: 6px;
-  padding: 1rem;
+  padding: 16px;
 }
 
 .profile-card h2 {
-  margin-top: 0;
+  margin: 0;
+  font-size: 18px;
+}
+
+.profile-card p {
+  margin: 0;
+  font-size: 15px;
+}
+
+/* Shared look for secondary actions such as Clear filters and Reveal contact. */
+.secondary-button {
+  width: fit-content;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 14px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.secondary-button:hover:not(:disabled) {
+  background: rgba(128, 128, 128, 0.15);
+}
+
+.star-button {
+  width: fit-content;
+  margin-top: 6px;
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 14px;
+  background: #1f883d;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.star-button:hover:not(:disabled) {
+  background: #1a7f37;
+}
+
+.star-button:disabled,
+.secondary-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .empty-state {
-  text-align: center;
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  text-align: left;
 }
 
 .readme-section {
