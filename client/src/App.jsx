@@ -288,6 +288,13 @@ function App() {
 
   return (
     <main>
+      <header className="site-header">
+        <p className="brand-title">
+          branching_out<span className="brand-heart" aria-hidden="true">&lt;3</span>
+        </p>
+        <p className="tagline">Find your perfect merge.</p>
+      </header>
+
       <nav aria-label="Main navigation">
         <button type="button" onClick={() => setActiveView('home')}>
           README
