@@ -39,8 +39,8 @@ function App() {
   const [error, setError] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
 
-  // activeView controls whether the create or browse screen is rendered.
-  const [activeView, setActiveView] = useState('create')
+  // activeView controls the README, create, account, and browse screens.
+  const [activeView, setActiveView] = useState('home')
   const [profiles, setProfiles] = useState([])
   const [profilesLoading, setProfilesLoading] = useState(true)
   const [profilesError, setProfilesError] = useState('')
@@ -330,22 +330,45 @@ function App() {
 
   return (
     <main>
-      <nav className="view-navigation" aria-label="Profile navigation">
-        <button
-          type="button"
-          onClick={() => setActiveView('create')}
-        >
-          My profile
+      <nav aria-label="Main navigation">
+        <button type="button" onClick={() => setActiveView('home')}>
+          README
         </button>
         <button
           type="button"
-          onClick={() => setActiveView('browse')}
+          onClick={profile ? handleEditProfile : () => setActiveView('create')}
         >
-          Browse profiles
+          {profile ? 'Edit Profile' : 'Create Profile'}
+        </button>
+        <button type="button" onClick={() => setActiveView('browse')}>
+          Browse Profiles
         </button>
       </nav>
 
-      {activeView === 'browse' ? (
+      {activeView === 'home' && (
+        <section>
+          <h1>Welcome to branching_out</h1>
+          <p>Where developers find their perfect merge.</p>
+          <button type="button" onClick={() => setActiveView('browse')}>
+            Browse the repos
+          </button>
+        </section>
+      )}
+
+      {activeView === 'create' && (
+        <CreateProfile
+          form={form}
+          profile={profile}
+          onChange={handleChange}
+          onSubmit={handleSubmit}
+          onEditProfile={handleEditProfile}
+          message={message}
+          error={error}
+          isSubmitting={isSubmitting}
+        />
+      )}
+
+      {activeView === 'browse' && (
         <BrowseProfiles
           profiles={profiles}
           profile={profile}
@@ -362,17 +385,6 @@ function App() {
           onCreateProfile={() => setActiveView('create')}
           onStarProfile={handleStarProfile}
           onRevealContact={handleRevealContact}
-        />
-      ) : (
-        <CreateProfile
-          form={form}
-          profile={profile}
-          onChange={handleChange}
-          onSubmit={handleSubmit}
-          onEditProfile={handleEditProfile}
-          message={message}
-          error={error}
-          isSubmitting={isSubmitting}
         />
       )}
     </main>

@@ -13,11 +13,6 @@ function CreateProfile({
 
   return (
     <section aria-labelledby="profile-form-title">
-      <header className="brand-header">
-        <p className="brand-name">branching_out</p>
-        <p className="tagline">Find your perfect merge.</p>
-      </header>
-
       <h1 id="profile-form-title">
         {isEditing ? 'Edit your developer profile' : 'Create your developer profile'}
       </h1>
@@ -95,9 +90,9 @@ function CreateProfile({
             ? (isEditing ? 'Saving profile...' : 'Creating profile...')
             : (isEditing ? 'Save changes' : 'Create profile')}
         </button>
-        {message && <p role="status">{message}</p>}
         {error && <p role="alert">{error}</p>}
       </form>
+      {message && <p role="status">{message}</p>}
     </section>
   )
 }
