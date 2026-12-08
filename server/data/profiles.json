@@ -1,11 +1,29 @@
 [
   {
-    "id": "4e696d44-a3f6-402a-b523-475417ab52a4",
-    "name": "Emily Serle",
-    "email": "emily.serle@gmail.com",
-    "location": "manchester",
-    "language": "python",
-    "bio": "",
-    "createdAt": "2026-12-07T19:01:26.638Z"
+    "id": "sample-riley-patel",
+    "name": "Riley Patel",
+    "email": "riley@example.test",
+    "location": "Liverpool",
+    "language": "TypeScript",
+    "bio": "Building thoughtful interfaces and learning about accessible design.",
+    "createdAt": "2026-12-08T12:00:00.000Z"
+  },
+  {
+    "id": "sample-olivia-brooks",
+    "name": "Olivia Brooks",
+    "email": "olivia@example.test",
+    "location": "Manchester",
+    "language": "Python",
+    "bio": "Backend developer interested in APIs, testing and good documentation.",
+    "createdAt": "2026-12-08T12:01:00.000Z"
+  },
+  {
+    "id": "sample-james-turner",
+    "name": "James Turner",
+    "email": "james@example.test",
+    "location": "Birmingham",
+    "language": "Java",
+    "bio": "Developer focused on reliable systems and clean architecture.",
+    "createdAt": "2026-12-08T12:02:00.000Z"
   }
 ]

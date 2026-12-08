@@ -1,0 +1,17 @@
+[
+  {
+    "fromUser": "sample-riley-patel",
+    "toUser": "sample-olivia-brooks",
+    "createdAt": "2026-12-08T12:03:00.000Z"
+  },
+  {
+    "fromUser": "sample-olivia-brooks",
+    "toUser": "sample-riley-patel",
+    "createdAt": "2026-12-08T12:04:00.000Z"
+  },
+  {
+    "fromUser": "sample-james-turner",
+    "toUser": "sample-riley-patel",
+    "createdAt": "2026-12-08T12:05:00.000Z"
+  }
+]
