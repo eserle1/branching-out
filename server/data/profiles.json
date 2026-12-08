@@ -27,12 +27,66 @@
     "createdAt": "2026-12-08T12:02:00.000Z"
   },
   {
-    "id": "a876f3c8-608c-43b6-8dff-d3add3c227a7",
-    "name": "Emily Serle",
-    "email": "emily.serle@gmail.com",
-    "location": "Manchester",
+    "id": "sample-priya-nair",
+    "name": "Priya Nair",
+    "email": "priya@example.test",
+    "location": "Leeds",
+    "language": "Go",
+    "bio": "Platform engineer who enjoys small services and fast builds.",
+    "createdAt": "2026-12-08T12:10:00.000Z"
+  },
+  {
+    "id": "sample-marcus-webb",
+    "name": "Marcus Webb",
+    "email": "marcus@example.test",
+    "location": "Liverpool",
     "language": "Python",
+    "bio": "Data tinkerer. Happiest when a messy spreadsheet becomes a tidy script.",
+    "createdAt": "2026-12-08T12:11:00.000Z"
+  },
+  {
+    "id": "sample-hannah-clarke",
+    "name": "Hannah Clarke",
+    "email": "hannah@example.test",
+    "location": "Manchester",
+    "language": "JavaScript",
+    "bio": "Frontend developer and part-time CSS enthusiast.",
+    "createdAt": "2026-12-08T12:12:00.000Z"
+  },
+  {
+    "id": "sample-daniel-okafor",
+    "name": "Daniel Okafor",
+    "email": "daniel@example.test",
+    "location": "Birmingham",
+    "language": "Rust",
+    "bio": "Systems programmer learning to love the borrow checker.",
+    "createdAt": "2026-12-08T12:13:00.000Z"
+  },
+  {
+    "id": "sample-sophie-hughes",
+    "name": "Sophie Hughes",
+    "email": "sophie@example.test",
+    "location": "Bristol",
+    "language": "TypeScript",
+    "bio": "Full-stack developer. Strong opinions about code review etiquette.",
+    "createdAt": "2026-12-08T12:14:00.000Z"
+  },
+  {
+    "id": "sample-ben-fraser",
+    "name": "Ben Fraser",
+    "email": "ben@example.test",
+    "location": "Edinburgh",
+    "language": "Java",
     "bio": "",
-    "createdAt": "2026-12-08T11:29:51.863Z"
+    "createdAt": "2026-12-08T12:15:00.000Z"
+  },
+  {
+    "id": "sample-amara-singh",
+    "name": "Amara Singh",
+    "email": "amara@example.test",
+    "location": "Leeds",
+    "language": "Python",
+    "bio": "Machine learning engineer who also writes the tests.",
+    "createdAt": "2026-12-08T12:16:00.000Z"
   }
 ]
