@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import BrowseProfiles from './components/BrowseProfiles.jsx'
 import CreateProfile from './components/CreateProfile.jsx'
+import HomePage from './components/HomePage.jsx'
 import MyProfile from './components/MyProfile.jsx'
 
 // Read the browser's saved profile once during React state initialization.
@@ -316,13 +317,10 @@ function App() {
       </nav>
 
       {activeView === 'home' && (
-        <section>
-          <h1>Welcome to branching_out</h1>
-          <p>Where developers find their perfect merge.</p>
-          <button type="button" onClick={() => setActiveView('browse')}>
-            Browse the repos
-          </button>
-        </section>
+        <HomePage
+          profileCount={profiles.length}
+          onBrowseProfiles={() => setActiveView('browse')}
+        />
       )}
 
       {activeView === 'create' && (

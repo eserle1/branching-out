@@ -4,11 +4,11 @@ function HomePage({ profileCount, onBrowseProfiles }) {
     <section className="readme-section" aria-labelledby="readme-title">
       <div className="readme-meta">
         <span>README.md</span>
-        <span>Getting started</span>
+        <span className="readme-status">Getting started</span>
       </div>
 
       <h2 id="readme-title">Welcome to branching_out</h2>
-      <p>
+      <p className="readme-copy">
         Where developers find their perfect merge. Meet people who speak your
         language, share your interests and understand why you spend Friday nights
         debugging.
@@ -19,7 +19,7 @@ function HomePage({ profileCount, onBrowseProfiles }) {
         <span>One main branch. Unlimited possibilities.</span>
       </div>
 
-      <button type="button" onClick={onBrowseProfiles}>
+      <button className="readme-link" type="button" onClick={onBrowseProfiles}>
         Browse the repos
       </button>
     </section>
