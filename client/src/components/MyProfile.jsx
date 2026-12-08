@@ -10,7 +10,6 @@ function MyProfile({
   revealingContactFor,
   contactError,
   onRevealContact,
-  onEditProfile,
   onCreateProfile,
 }) {
   const starredProfiles = profile
@@ -40,10 +39,6 @@ function MyProfile({
           <p>{profile.location}</p>
           <p>Favourite language: {profile.language}</p>
           {profile.bio && <p>{profile.bio}</p>}
-
-          <button type="button" onClick={onEditProfile}>
-            Edit profile
-          </button>
 
           <section aria-labelledby="stars-title">
             <h3 id="stars-title">Stars sent</h3>

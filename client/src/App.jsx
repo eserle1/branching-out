@@ -149,39 +149,19 @@ function App() {
     }))
   }
 
-  // handleEditProfile copies saved values into the form for editing.
-  function handleEditProfile() {
-    if (!profile) return
-
-    setForm({
-      name: profile.name || '',
-      email: profile.email || '',
-      location: profile.location || '',
-      language: profile.language || '',
-      bio: profile.bio || '',
-    })
-    setMessage('')
-    setError('')
-  }
-
-  // Submit chooses POST for creation and PUT for editing.
+  // Submit creates a new profile through the Express POST route.
   async function handleSubmit(event) {
     event.preventDefault()
     setIsSubmitting(true)
     setMessage('')
     setError('')
 
-    const isEditing = Boolean(profile?.id)
-
     try {
-      const response = await fetch(
-        isEditing ? `/api/profiles/${profile.id}` : '/api/profiles',
-        {
-          method: isEditing ? 'PUT' : 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(form),
-        },
-      )
+      const response = await fetch('/api/profiles', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      })
 
       // Read text first because an unavailable server or routing error may return no JSON body.
       const responseText = await response.text()
@@ -196,20 +176,6 @@ function App() {
       }
 
       if (!response.ok) {
-        // A refresh may leave localStorage holding an ID whose profile was deleted or reset.
-        // When that happens, clear stale browser state and return to profile creation.
-        if (response.status === 404) {
-          setProfile(null)
-          window.localStorage.removeItem('branching-out-profile')
-          setForm({
-            name: '',
-            email: '',
-            location: '',
-            language: '',
-            bio: '',
-          })
-        }
-
         throw new Error(savedProfile?.error || 'Could not save profile. Check that the API server is running.')
       }
 
@@ -223,23 +189,13 @@ function App() {
       const publicProfile = Object.fromEntries(
         Object.entries(savedProfile).filter(([key]) => key !== 'email'),
       )
-      setProfiles((currentProfiles) => (
-        isEditing
-          ? currentProfiles.map((currentProfile) => (
-              currentProfile.id === publicProfile.id ? publicProfile : currentProfile
-            ))
-          : [publicProfile, ...currentProfiles]
-      ))
+      setProfiles((currentProfiles) => [publicProfile, ...currentProfiles])
 
       window.localStorage.setItem(
         'branching-out-profile',
         JSON.stringify(savedProfile),
       )
-      setMessage(
-        isEditing
-          ? `Profile updated for ${savedProfile.name}.`
-          : `Profile created for ${savedProfile.name}.`,
-      )
+      setMessage(`Profile created for ${savedProfile.name}.`)
       setForm({
         name: savedProfile.name || '',
         email: savedProfile.email || '',
@@ -336,17 +292,14 @@ function App() {
         <button type="button" onClick={() => setActiveView('home')}>
           README
         </button>
-        <button
-          type="button"
-          onClick={profile ? handleEditProfile : () => setActiveView('create')}
-        >
-          {profile ? 'Edit Profile' : 'Create Profile'}
-        </button>
-        <button type="button" onClick={() => setActiveView('browse')}>
-          Browse Profiles
+        <button type="button" onClick={() => setActiveView('create')}>
+          Create Profile
         </button>
         <button type="button" onClick={() => setActiveView('account')}>
           My Profile
+        </button>
+        <button type="button" onClick={() => setActiveView('browse')}>
+          Browse Profiles
         </button>
       </nav>
 
@@ -363,13 +316,27 @@ function App() {
       {activeView === 'create' && (
         <CreateProfile
           form={form}
-          profile={profile}
           onChange={handleChange}
           onSubmit={handleSubmit}
-          onEditProfile={handleEditProfile}
           message={message}
           error={error}
           isSubmitting={isSubmitting}
+        />
+      )}
+
+      {activeView === 'account' && (
+        <MyProfile
+          profile={profile}
+          profiles={profiles}
+          starredProfileIds={starredProfileIds}
+          matches={matches}
+          isLoadingMatches={isLoadingInteractions}
+          matchesError={interactionError}
+          revealedContactEmails={revealedContactEmails}
+          revealingContactFor={revealingContactFor}
+          contactError={contactError}
+          onRevealContact={handleRevealContact}
+          onCreateProfile={() => setActiveView('create')}
         />
       )}
 
@@ -390,22 +357,6 @@ function App() {
           onCreateProfile={() => setActiveView('create')}
           onStarProfile={handleStarProfile}
           onRevealContact={handleRevealContact}
-        />
-      )}
-      {activeView === 'account' && (
-        <MyProfile
-          profile={profile}
-          profiles={profiles}
-          starredProfileIds={starredProfileIds}
-          matches={matches}
-          isLoadingMatches={isLoadingInteractions}
-          matchesError={interactionError}
-          revealedContactEmails={revealedContactEmails}
-          revealingContactFor={revealingContactFor}
-          contactError={contactError}
-          onRevealContact={handleRevealContact}
-          onEditProfile={profile ? handleEditProfile : () => setActiveView('create')}
-          onCreateProfile={() => setActiveView('create')}
         />
       )}
     </main>
