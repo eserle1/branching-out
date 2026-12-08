@@ -199,6 +199,7 @@
 .profile-card p {
   margin: 0;
   font-size: 15px;
+  overflow-wrap: anywhere;
 }
 
 /* Shared look for secondary actions such as Clear filters and Reveal contact. */
@@ -351,6 +352,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 12px;
+  overflow-wrap: anywhere;
 }
 
 .match-list li span:not(.status-pill) {
