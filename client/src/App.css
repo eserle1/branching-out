@@ -187,13 +187,13 @@
   display: grid;
   gap: 1rem;
   max-width: 640px;
-  margin: 0 auto;
   text-align: left;
 }
 
 .profile-form label {
   display: grid;
   gap: 0.4rem;
+  font-size: 15px;
   font-weight: 600;
 }
 
@@ -207,57 +207,337 @@
 .profile-form input,
 .profile-form textarea {
   width: 100%;
-  padding: 0.65rem;
-  border: 1px solid #aaa;
-  border-radius: 4px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 11px 12px;
+  background: transparent;
+  color: inherit;
+  font-weight: 400;
 }
 
-.profile-form button {
+.profile-form textarea {
+  min-height: 104px;
+  resize: vertical;
+}
+
+.profile-form input:focus,
+.profile-form textarea:focus {
+  outline: 3px solid rgba(56, 139, 253, 0.3);
+  border-color: #388bfd;
+}
+
+.submit-button {
   width: fit-content;
-  padding: 0.65rem 1rem;
+  margin-top: 6px;
+  border: 0;
+  border-radius: 6px;
+  padding: 12px 18px;
+  background: #1f883d;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
   cursor: pointer;
 }
 
-.brand-header {
-  text-align: center;
-  margin-bottom: 1.5rem;
+.submit-button:hover {
+  background: #1a7f37;
 }
 
-.brand-name {
+.submit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.form-message,
+.form-error {
   margin: 0;
-  font-size: 2rem;
-  font-weight: 700;
+  border: 1px solid;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
+.form-message {
+  border-color: #2da44e;
+  background: rgba(46, 160, 67, 0.15);
+}
+
+/* The success message sits below the form, outside its grid gap. */
+.form-status {
+  max-width: 640px;
+  margin-top: 1rem;
+  text-align: left;
+}
+
+.form-error {
+  border-color: #ff8182;
+  background: rgba(255, 129, 130, 0.15);
+}
+
+.site-header {
+  margin-bottom: 1.5rem;
+  border-radius: 6px;
+  padding: 18px 24px;
+  background: #24292f;
+  color: #f6f8fa;
+  text-align: left;
+}
+
+.brand-title {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #f6f8fa;
+}
+
+.brand-heart {
+  margin-left: 3px;
+  color: #ff7b72;
 }
 
 .tagline {
-  margin: 0.25rem 0 0;
-  font-size: 1.1rem;
+  margin: 10px 0 0;
+  color: #c9d1d9;
 }
 
-.view-navigation {
+.view-nav {
   display: flex;
-  justify-content: center;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  gap: 4px;
   margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-button {
+  margin-bottom: -1px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  padding: 11px 12px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-button:hover {
+  background: rgba(128, 128, 128, 0.15);
+}
+
+/* The green underline marks the page currently shown. */
+.nav-button.active {
+  border-bottom-color: #1f883d;
+}
+
+.profile-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 16px;
+  margin: 1.5rem 0;
+  text-align: left;
+}
+
+.profile-filters label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.profile-filters select {
+  min-width: 180px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 9px 12px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
 }
 
 .profile-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 14px;
   text-align: left;
 }
 
 .profile-card {
-  border: 1px solid #aaa;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid var(--border);
   border-radius: 6px;
-  padding: 1rem;
+  padding: 16px;
 }
 
 .profile-card h2 {
-  margin-top: 0;
+  margin: 0;
+  font-size: 18px;
+}
+
+.profile-card p {
+  margin: 0;
+  font-size: 15px;
+}
+
+/* Shared look for secondary actions such as Clear filters and Reveal contact. */
+.secondary-button {
+  width: fit-content;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 14px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.secondary-button:hover:not(:disabled) {
+  background: rgba(128, 128, 128, 0.15);
+}
+
+.star-button {
+  width: fit-content;
+  margin-top: 6px;
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 14px;
+  background: #1f883d;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.star-button:hover:not(:disabled) {
+  background: #1a7f37;
+}
+
+.star-button:disabled,
+.secondary-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .empty-state {
-  text-align: center;
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  text-align: left;
+}
+
+.readme-section {
+  text-align: left;
+}
+
+.readme-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+  font-size: 13px;
+}
+
+.readme-status,
+.status-pill {
+  border-radius: 999px;
+  padding: 2px 9px;
+  background: rgba(46, 160, 67, 0.15);
+  color: #2da44e;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.readme-section h2 {
+  margin: 18px 0 0;
+  font-size: 22px;
+}
+
+.readme-copy {
+  margin-top: 16px;
+  line-height: 1.55;
+}
+
+.readme-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 18px;
+  font-size: 13px;
+}
+
+/* Styled as a link because it navigates, like a README link. */
+.readme-link {
+  margin-top: 18px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #388bfd;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.readme-link:hover {
+  text-decoration: underline;
+}
+
+.account-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 640px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 20px;
+  text-align: left;
+}
+
+.account-card p {
+  margin: 0;
+}
+
+.account-card > h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.account-section {
+  margin-top: 12px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+
+.account-section h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.match-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.match-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.match-list li span:not(.status-pill) {
+  font-size: 14px;
 }

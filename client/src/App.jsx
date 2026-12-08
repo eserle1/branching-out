@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import BrowseProfiles from './components/BrowseProfiles.jsx'
 import CreateProfile from './components/CreateProfile.jsx'
+import HomePage from './components/HomePage.jsx'
 import MyProfile from './components/MyProfile.jsx'
 
 // Read the browser's saved profile once during React state initialization.
@@ -286,31 +287,40 @@ function App() {
       ))
     : []
 
+  const navItems = [
+    { view: 'home', label: 'README' },
+    { view: 'create', label: 'Create Profile' },
+    { view: 'account', label: 'My Profile' },
+    { view: 'browse', label: 'Browse Profiles' },
+  ]
+
   return (
     <main>
-      <nav aria-label="Main navigation">
-        <button type="button" onClick={() => setActiveView('home')}>
-          README
-        </button>
-        <button type="button" onClick={() => setActiveView('create')}>
-          Create Profile
-        </button>
-        <button type="button" onClick={() => setActiveView('account')}>
-          My Profile
-        </button>
-        <button type="button" onClick={() => setActiveView('browse')}>
-          Browse Profiles
-        </button>
+      <header className="site-header">
+        <p className="brand-title">
+          branching_out<span className="brand-heart" aria-hidden="true">&lt;3</span>
+        </p>
+        <p className="tagline">Find your perfect merge.</p>
+      </header>
+
+      <nav className="view-nav" aria-label="Main navigation">
+        {navItems.map((item) => (
+          <button
+            key={item.view}
+            type="button"
+            className={activeView === item.view ? 'nav-button active' : 'nav-button'}
+            onClick={() => setActiveView(item.view)}
+          >
+            {item.label}
+          </button>
+        ))}
       </nav>
 
       {activeView === 'home' && (
-        <section>
-          <h1>Welcome to branching_out</h1>
-          <p>Where developers find their perfect merge.</p>
-          <button type="button" onClick={() => setActiveView('browse')}>
-            Browse the repos
-          </button>
-        </section>
+        <HomePage
+          profileCount={profiles.length}
+          onBrowseProfiles={() => setActiveView('browse')}
+        />
       )}
 
       {activeView === 'create' && (

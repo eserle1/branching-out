@@ -43,16 +43,16 @@ function BrowseProfiles({
       {isLoading ? (
         <p role="status">Loading profiles...</p>
       ) : error ? (
-        <p role="alert">{error}</p>
+        <p className="form-error" role="alert">{error}</p>
       ) : otherProfiles.length === 0 ? (
         <div className="empty-state">
           <p>No other profiles yet.</p>
-          <button type="button" onClick={onCreateProfile}>Create a profile</button>
+          <button className="secondary-button" type="button" onClick={onCreateProfile}>Create a profile</button>
         </div>
       ) : (
         <>
-          {interactionNotice && <p role="status">{interactionNotice}</p>}
-          {interactionError && <p role="alert">{interactionError}</p>}
+          {interactionNotice && <p className="form-message form-status" role="status">{interactionNotice}</p>}
+          {interactionError && <p className="form-error" role="alert">{interactionError}</p>}
 
           <div className="profile-filters">
             <label htmlFor="location-filter">
@@ -85,6 +85,7 @@ function BrowseProfiles({
 
             {(locationFilter || languageFilter) && (
               <button
+                className="secondary-button"
                 type="button"
                 onClick={() => {
                   setLocationFilter('')
@@ -120,6 +121,7 @@ function BrowseProfiles({
 
                     {isMatched && !revealedEmail && (
                       <button
+                        className="secondary-button"
                         type="button"
                         onClick={() => onRevealContact(listedProfile)}
                         disabled={isRevealing}
@@ -129,6 +131,7 @@ function BrowseProfiles({
                     )}
 
                     <button
+                      className="star-button"
                       type="button"
                       disabled={hasStarred || isMatched || isSendingStar}
                       onClick={() => (
