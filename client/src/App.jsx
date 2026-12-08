@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
+import BrowseProfiles from './components/BrowseProfiles.jsx'
 import CreateProfile from './components/CreateProfile.jsx'
 
 // Read the browser's saved profile once during React state initialization.
@@ -37,6 +38,48 @@ function App() {
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
+
+  // activeView controls whether the create or browse screen is rendered.
+  const [activeView, setActiveView] = useState('create')
+  const [profiles, setProfiles] = useState([])
+  const [profilesLoading, setProfilesLoading] = useState(true)
+  const [profilesError, setProfilesError] = useState('')
+
+  // Load public profiles once at startup; the API removes private email addresses.
+  useEffect(() => {
+    let cancelled = false
+
+    async function loadProfiles() {
+      try {
+        const response = await fetch('/api/profiles')
+
+        if (!response.ok) {
+          throw new Error('Could not load profiles.')
+        }
+
+        const savedProfiles = await response.json()
+
+        if (!cancelled) {
+          setProfiles(savedProfiles)
+          setProfilesError('')
+        }
+      } catch {
+        if (!cancelled) {
+          setProfilesError('Could not load profiles. Check that the API server is running.')
+        }
+      } finally {
+        if (!cancelled) {
+          setProfilesLoading(false)
+        }
+      }
+    }
+
+    loadProfiles()
+
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   // Controlled inputs call this handler whenever the user types or changes a value.
   function handleChange(event) {
@@ -94,6 +137,20 @@ function App() {
       }
 
       if (!response.ok) {
+        // A refresh may leave localStorage holding an ID whose profile was deleted or reset.
+        // When that happens, clear stale browser state and return to profile creation.
+        if (response.status === 404) {
+          setProfile(null)
+          window.localStorage.removeItem('branching-out-profile')
+          setForm({
+            name: '',
+            email: '',
+            location: '',
+            language: '',
+            bio: '',
+          })
+        }
+
         throw new Error(savedProfile?.error || 'Could not save profile. Check that the API server is running.')
       }
 
@@ -102,6 +159,19 @@ function App() {
       }
 
       setProfile(savedProfile)
+
+      // Keep the browse list current without requiring a page refresh.
+      const publicProfile = Object.fromEntries(
+        Object.entries(savedProfile).filter(([key]) => key !== 'email'),
+      )
+      setProfiles((currentProfiles) => (
+        isEditing
+          ? currentProfiles.map((currentProfile) => (
+              currentProfile.id === publicProfile.id ? publicProfile : currentProfile
+            ))
+          : [publicProfile, ...currentProfiles]
+      ))
+
       window.localStorage.setItem(
         'branching-out-profile',
         JSON.stringify(savedProfile),
@@ -127,16 +197,40 @@ function App() {
 
   return (
     <main>
-      <CreateProfile
-        form={form}
-        profile={profile}
-        onChange={handleChange}
-        onSubmit={handleSubmit}
-        onEditProfile={handleEditProfile}
-        message={message}
-        error={error}
-        isSubmitting={isSubmitting}
-      />
+      <nav className="view-navigation" aria-label="Profile navigation">
+        <button
+          type="button"
+          onClick={() => setActiveView('create')}
+        >
+          My profile
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveView('browse')}
+        >
+          Browse profiles
+        </button>
+      </nav>
+
+      {activeView === 'browse' ? (
+        <BrowseProfiles
+          profiles={profiles}
+          isLoading={profilesLoading}
+          error={profilesError}
+          onCreateProfile={() => setActiveView('create')}
+        />
+      ) : (
+        <CreateProfile
+          form={form}
+          profile={profile}
+          onChange={handleChange}
+          onSubmit={handleSubmit}
+          onEditProfile={handleEditProfile}
+          message={message}
+          error={error}
+          isSubmitting={isSubmitting}
+        />
+      )}
     </main>
   )
 }
