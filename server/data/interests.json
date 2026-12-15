@@ -38,5 +38,25 @@
     "fromUser": "sample-marcus-webb",
     "toUser": "sample-olivia-brooks",
     "createdAt": "2026-12-08T12:24:00.000Z"
+  },
+  {
+    "fromUser": "96f2cf76-53ed-4a19-9d35-7c215c53cd33",
+    "toUser": "sample-olivia-brooks",
+    "createdAt": "2026-12-08T14:43:23.595Z"
+  },
+  {
+    "fromUser": "sample-olivia-brooks",
+    "toUser": "96f2cf76-53ed-4a19-9d35-7c215c53cd33",
+    "createdAt": "2026-12-08T14:44:17.982Z"
+  },
+  {
+    "fromUser": "96f2cf76-53ed-4a19-9d35-7c215c53cd33",
+    "toUser": "sample-marcus-webb",
+    "createdAt": "2026-12-08T14:45:52.319Z"
+  },
+  {
+    "fromUser": "96f2cf76-53ed-4a19-9d35-7c215c53cd33",
+    "toUser": "sample-amara-singh",
+    "createdAt": "2026-12-08T14:45:53.384Z"
   }
 ]

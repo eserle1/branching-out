@@ -88,5 +88,14 @@
     "language": "Python",
     "bio": "Machine learning engineer who also writes the tests.",
     "createdAt": "2026-12-08T12:16:00.000Z"
+  },
+  {
+    "id": "96f2cf76-53ed-4a19-9d35-7c215c53cd33",
+    "name": "Emily Serle",
+    "email": "emily.serle@gmail.com",
+    "location": "Manchester",
+    "language": "Python",
+    "bio": "hello - i like cats",
+    "createdAt": "2026-12-08T14:43:03.716Z"
   }
 ]

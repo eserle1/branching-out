@@ -10,5 +10,11 @@
     "userA": "sample-hannah-clarke",
     "userB": "sample-sophie-hughes",
     "createdAt": "2026-12-08T12:21:00.000Z"
+  },
+  {
+    "id": "0ae6db6e-ad60-43dd-99bd-0bf5e14ad8b7",
+    "userA": "96f2cf76-53ed-4a19-9d35-7c215c53cd33",
+    "userB": "sample-olivia-brooks",
+    "createdAt": "2026-12-08T14:44:17.985Z"
   }
 ]
